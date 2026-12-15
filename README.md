@@ -1,28 +1,45 @@
-MELHA - Graphic Design Project (Blender + Unity)
-================================================
-A tiny grain of salt must cross a giant kitchen table to get back home to the salt shaker.
+# 🧂 MELHA — ملحة
+**Graphic Design Project · Blender + Unity**
 
-CONTENTS
-- Melha_Unity_Project/  : Unity 6.7 LTS project (Universal 3D / URP)
-    Scene: Assets/Melha/Scenes/Melha.unity
-    Code:  Assets/Melha/Scripts  (game)  and  Assets/Melha/Editor (scene builder)
-- Blender_Models/        : Melha_Models.blend (12 models made in Blender) + preview render
-- kiara_interior_4k.exr  : HDRI used by the Blender preview
+*A tiny grain of salt. A giant kitchen.*
+A grain of salt falls out of the salt shaker and must cross a huge kitchen table to get back home.
 
-HOW TO OPEN
-1. Unity Hub -> Add -> select the folder "Melha_Unity_Project" (open with Unity 6.7 LTS).
-2. Open Assets/Melha/Scenes/Melha.unity and press Play.
-3. Press SPACE to start.
+![Melha models made in Blender](Blender_Models/Melha_Models_Preview.png)
 
-CONTROLS
-WASD move | SPACE jump | MOUSE look | C center camera | R restart | ESC free mouse
+## 🎮 Gameplay
+- Reach the **salt shaker** before the 3-minute timer runs out.
+- Collect **sugar crystals** (21 in the level). Each one heals a little salt.
+- Your **salt bar** goes down when you get hurt, and the grain shrinks with it.
+- Level sections: cutting board & fruit → **water drops** from two taps → three **chopping knives** → a **hot frying pan** (jump on the tins!) → a **blender** that pulls you in → the salt shaker.
 
-GOAL
-Reach the salt shaker before time runs out. Collect sugar crystals (they heal).
-Avoid water drops, puddles, the chopping knives, the hot frying pan and the blender.
+## ⌨️ Controls
+| Key | Action |
+|---|---|
+| WASD / Arrows | Move |
+| Space | Jump |
+| Mouse | Look around |
+| C | Center camera |
+| R | Restart |
+| Esc | Free the mouse |
 
-CREDITS
-3D models made in Blender: salt grain, salt shaker, sugar, water drop, tap, knife,
-frying pan, blender, plate, spoon, fork, mug.
-Food props, textures and HDRI: Poly Haven (CC0). Font: Fredoka (OFL).
-Sound effects: freesound.org. Music and lose sound: generated for this project.
+## 📂 Project structure
+| Folder | Contents |
+|---|---|
+| `Melha_Unity_Project/` | Unity **6.7 LTS** project (URP). Scene: `Assets/Melha/Scenes/Melha.unity` |
+| `Assets/Melha/Scripts` | Game code (player, camera, hazards, UI, game manager) |
+| `Assets/Melha/Editor` | `MelhaBuilder.cs` builds the whole level (menu **Melha → Build Game Scene**) |
+| `Blender_Models/` | `Melha_Models.blend` — the 12 models made in Blender + preview render |
+
+## ▶️ How to open
+1. Unity Hub → **Add** → select `Melha_Unity_Project` (Unity 6.7 LTS).
+2. Open `Assets/Melha/Scenes/Melha.unity` and press **Play**.
+3. Press **Space** to start.
+
+## 🎨 Made in Blender
+Salt grain (player), salt shaker, sugar crystal, water drop, tap, knife, frying pan, blender, plate, spoon, fork, mug.
+
+## Credits
+- Food props, textures and HDRI: [Poly Haven](https://polyhaven.com) (CC0)
+- Font: Fredoka (SIL Open Font License — see `OFL.txt`)
+- Sound effects: [freesound.org](https://freesound.org)
+- Music and lose sound: generated for this project
