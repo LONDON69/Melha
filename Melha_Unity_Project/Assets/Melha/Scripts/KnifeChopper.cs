@@ -28,7 +28,7 @@ namespace Melha
             {
                 FX.Burst(basePos + Vector3.up * 0.2f, new Color(0.75f, 0.55f, 0.35f), 14, 4f, 0.25f, 0.5f, 1.5f);
                 var gm = GameManager.I;
-                if (gm && gm.player && gm.cam && Vector3.Distance(gm.player.transform.position, basePos) < 18f) gm.cam.Shake(0.15f);
+                if (gm && gm.player && gm.cam && gm.State == GameState.Playing && Vector3.Distance(gm.player.transform.position, basePos) < 18f) gm.cam.Shake(0.15f);
             }
             wasDown = down;
         }
@@ -42,7 +42,7 @@ namespace Melha
             gm.Damage(damage, "Chopped by the knife!");
             float dir = Mathf.Sign(p.transform.position.z - basePos.z);
             if (dir == 0f) dir = -1f;
-            p.Push(new Vector3(0f, 3f, dir * 16f));
+            p.Push(new Vector3(0f, 3f, dir * 14f));
         }
     }
 }

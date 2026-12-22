@@ -48,13 +48,13 @@ namespace Melha
         }
 
         /// <summary>Looping ambient particles: heat sparks, or a swirl around the blender.</summary>
-        public static void Loop(Vector3 pos, Color col, float radius, float rate, Transform parent, bool swirl = false)
+        public static void Loop(Vector3 pos, Color col, float radius, float rate, Transform parent, bool swirl = false, float life = 2.2f, float speed = 0.6f)
         {
             var ps = Make(pos, parent);
             var main = ps.main;
             main.loop = true; main.playOnAwake = true;
-            main.startLifetime = new ParticleSystem.MinMaxCurve(1.2f, 2.2f);
-            main.startSpeed = swirl ? 0f : 0.6f;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(life * 0.55f, life);
+            main.startSpeed = swirl ? 0f : speed;
             main.startSize = new ParticleSystem.MinMaxCurve(0.12f, 0.35f);
             main.startColor = new Color(col.r, col.g, col.b, swirl ? 0.6f : 0.9f);
             main.gravityModifier = swirl ? 0f : -0.12f;

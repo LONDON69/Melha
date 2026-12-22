@@ -6,7 +6,19 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Melha/Scenes/Melha.unity
-    guid: 8b8c8481b9018c345a950a17384f1983
+    path: Assets/Melha/Scenes/Menu.unity
+    guid: 39f2dcb5497ade94ba48da0e742143f9
+  - enabled: 1
+    path: Assets/Melha/Scenes/Level1.unity
+    guid: d9c6b967a3bf26343bfcd62c717cc99d
+  - enabled: 1
+    path: Assets/Melha/Scenes/Level2.unity
+    guid: c3f19e4cd288f6e4cb9c7864634cace8
+  - enabled: 1
+    path: Assets/Melha/Scenes/Level3.unity
+    guid: 5c23ec53249e6194587d7dcf97467c22
+  - enabled: 1
+    path: Assets/Melha/Scenes/Level4.unity
+    guid: 2ca9075fbf08109459c3474b95dee13a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

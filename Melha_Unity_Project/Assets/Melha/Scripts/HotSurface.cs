@@ -6,20 +6,20 @@ namespace Melha
     public class HotSurface : MonoBehaviour
     {
         public float damagePerSecond = 26f;
-        public Renderer glowRenderer;
+        public Renderer glowRenderer; public float fxRadius = 6f;
         Material mat;
 
         void Start()
         {
             if (glowRenderer) mat = glowRenderer.material;
-            FX.Loop(transform.position + Vector3.up * 0.5f, new Color(1f, 0.55f, 0.2f), 9f, 6f, transform);
+            FX.Loop(transform.position + Vector3.up * 0.5f, new Color(1f, 0.55f, 0.2f), fxRadius, 8f, transform);
         }
 
         void Update()
         {
             if (!mat) return;
             float k = 0.6f + 0.4f * Mathf.Sin(Time.time * 3f);
-            mat.SetColor("_EmissionColor", new Color(1f, 0.25f, 0.05f) * (0.35f * k));
+            mat.SetColor("_EmissionColor", new Color(1f, 0.25f, 0.05f) * (1.1f * k));
         }
     }
 }

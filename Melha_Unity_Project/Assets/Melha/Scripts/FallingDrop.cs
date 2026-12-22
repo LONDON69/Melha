@@ -5,6 +5,8 @@ namespace Melha
     public class FallingDrop : MonoBehaviour
     {
         [HideInInspector] public WaterDropper dropper;
+        // keeps these built-in parts in the exe build (CreatePrimitive needs them)
+        MeshFilter keepA; MeshRenderer keepB; CapsuleCollider keepC; BoxCollider keepD; SphereCollider keepE;
         float vy, groundY, startY;
         Transform shadow;
         bool done;
@@ -12,7 +14,7 @@ namespace Melha
         void Start()
         {
             startY = transform.position.y;
-            groundY = Physics.Raycast(transform.position, Vector3.down, out RaycastHit h, 200f, ~(1 << 2), QueryTriggerInteraction.Ignore) ? h.point.y : 0f;
+            groundY = Physics.Raycast(transform.position, Vector3.down, out RaycastHit h, 200f, ~(1 << 2), QueryTriggerInteraction.Ignore) ? h.point.y : -500f;
             var s = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             Destroy(s.GetComponent<Collider>());
             s.GetComponent<Renderer>().sharedMaterial = dropper.shadowMat;
@@ -28,6 +30,7 @@ namespace Melha
             float k = 1f - Mathf.Clamp01((transform.position.y - groundY) / Mathf.Max(0.1f, startY - groundY));
             float s = Mathf.Lerp(0.3f, 1.8f, k);
             if (shadow) shadow.localScale = new Vector3(s, 0.005f, s);
+            if (GameManager.I && transform.position.y < GameManager.I.fallY + 4f && groundY < -400f) { Splash(false); return; }
             if (transform.position.y <= groundY + 0.05f) Splash(true);
         }
 

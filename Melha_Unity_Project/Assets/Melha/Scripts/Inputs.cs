@@ -1,16 +1,20 @@
 using UnityEngine;
-#if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
-#endif
 
 namespace Melha
 {
-    /// <summary>Small wrapper so the game works with keyboard, mouse and gamepad.</summary>
+    /// <summary>Keyboard and gamepad input. The level tester can also drive it.</summary>
     public static class Inputs
     {
-#if ENABLE_INPUT_SYSTEM
+        public static bool Auto;                       // true while the automatic level tester plays
+        public static Vector2 AutoMove; public static bool AutoJump;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() { Auto = false; AutoMove = Vector2.zero; AutoJump = false; }
+
         public static Vector2 Move()
         {
+            if (Auto) return AutoMove;
             Vector2 v = Vector2.zero;
             var k = Keyboard.current;
             if (k != null)
@@ -25,50 +29,34 @@ namespace Melha
             return Vector2.ClampMagnitude(v, 1f);
         }
 
-        public static Vector2 Look()
-        {
-            Vector2 v = Vector2.zero;
-            if (Mouse.current != null) v += Mouse.current.delta.ReadValue();
-            var g = Gamepad.current;
-            if (g != null) v += g.rightStick.ReadValue() * 12f;
-            return v;
-        }
-
         public static bool Jump()
         {
+            if (Auto) { bool j = AutoJump; AutoJump = false; return j; }
             var k = Keyboard.current; var g = Gamepad.current;
             return (k != null && k.spaceKey.wasPressedThisFrame) || (g != null && g.buttonSouth.wasPressedThisFrame);
         }
 
-        public static bool StartGame()
+        public static bool JumpHeld()
         {
+            if (Auto) return true;
             var k = Keyboard.current; var g = Gamepad.current;
-            return (k != null && (k.spaceKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame))
-                || (g != null && (g.buttonSouth.wasPressedThisFrame || g.startButton.wasPressedThisFrame));
+            return (k != null && k.spaceKey.isPressed) || (g != null && g.buttonSouth.isPressed);
         }
 
-        public static bool Restart()
+        public static bool Confirm()
         {
             var k = Keyboard.current; var g = Gamepad.current;
-            return (k != null && k.rKey.wasPressedThisFrame) || (g != null && g.selectButton.wasPressedThisFrame);
+            return (k != null && (k.enterKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame)) || (g != null && g.buttonSouth.wasPressedThisFrame);
         }
 
-        public static bool Escape() { var k = Keyboard.current; return k != null && k.escapeKey.wasPressedThisFrame; }
-        public static bool Recenter()
+        public static bool UnlockAll() { var k = Keyboard.current; return k != null && k.uKey.wasPressedThisFrame; }
+
+        public static bool Restart() { var k = Keyboard.current; return k != null && k.rKey.wasPressedThisFrame; }
+
+        public static bool Pause()
         {
             var k = Keyboard.current; var g = Gamepad.current;
-            return (k != null && k.cKey.wasPressedThisFrame) || (g != null && g.rightStickButton.wasPressedThisFrame);
+            return (k != null && (k.escapeKey.wasPressedThisFrame || k.pKey.wasPressedThisFrame)) || (g != null && g.startButton.wasPressedThisFrame);
         }
-        public static bool Click() { var m = Mouse.current; return m != null && m.leftButton.wasPressedThisFrame; }
-#else
-        public static Vector2 Move() => Vector2.ClampMagnitude(new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")), 1f);
-        public static Vector2 Look() => new Vector2(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y")) * 10f;
-        public static bool Jump() => Input.GetKeyDown(KeyCode.Space);
-        public static bool StartGame() => Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return);
-        public static bool Restart() => Input.GetKeyDown(KeyCode.R);
-        public static bool Escape() => Input.GetKeyDown(KeyCode.Escape);
-        public static bool Recenter() => Input.GetKeyDown(KeyCode.C);
-        public static bool Click() => Input.GetMouseButtonDown(0);
-#endif
     }
 }
